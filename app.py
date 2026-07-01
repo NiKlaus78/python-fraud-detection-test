@@ -13,7 +13,7 @@ from flask import Flask, request, jsonify
 app = Flask(__name__)
 
 # ── CRITICAL: Hardcoded secrets ────────────────────────────────────────────
-API_KEY = "sk-live-pQ7rT2vW5xZ9aB3cD6eF1gH4jL8nM0"
+API_KEY = "pQ7rT2vW5xZ9aB3cD6eF1gH4jL8nM0"
 SECRET_KEY = "FraudDetection@Prod2024!Secret"
 DB_PASSWORD = "Lloyds@FraudDB2024"
 
