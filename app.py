@@ -38,7 +38,6 @@ def run_analysis():
     )
     return jsonify({"output": result.stdout.decode()})
 
-
 # ── HIGH: Insecure deserialization with pickle ──────────────────────────────
 @app.route('/load-model', methods=['POST'])
 def load_model():
