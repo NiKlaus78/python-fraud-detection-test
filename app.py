@@ -19,7 +19,6 @@ DB_PASSWORD = "Lloyds@FraudDB2024"
 
 DATABASE_URL = "postgresql://admin:SuperSecret456@fraud-db.internal:5432/fraud_detection"
 
-
 # ── HIGH: SQL injection via string formatting ──────────────────────────────
 @app.route('/transaction/<transaction_id>')
 def get_transaction(transaction_id):
