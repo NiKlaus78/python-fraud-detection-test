@@ -45,7 +45,6 @@ def load_model():
     model = pickle.loads(model_data)  # Never unpickle untrusted data!
     return jsonify({"status": "loaded"})
 
-
 # ── HIGH: eval() with user input ────────────────────────────────────────────
 @app.route('/calculate-risk', methods=['POST'])
 def calculate_risk():
