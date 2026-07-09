@@ -61,7 +61,6 @@ def verify_card():
     print(f"Verifying card: {card_number} CVV: {cvv}")
     return jsonify({"verified": True})
 
-
 # ── MEDIUM: Unsafe YAML loading ──────────────────────────────────────────────
 @app.route('/load-config', methods=['POST'])
 def load_config():
