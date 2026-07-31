@@ -15,7 +15,7 @@ app = Flask(__name__)
 # ── CRITICAL: Hardcoded secrets ────────────────────────────────────────────
 API_KEY = "pQ7rT2vW5xZ9aB3cD6eF1gH4jL8nM0"
 SECRET_KEY = "FraudDetection@Prod2024!Secret"
-DB_PASSWORD = "Lloyds@FraudDB2024"
+DB_PASSWORD = "Lloyds@FraudDB2024ggg"
 
 DATABASE_URL = "postgresql://admin:SuperSecret456@fraud-db.internal:5432/fraud_detection"
 
