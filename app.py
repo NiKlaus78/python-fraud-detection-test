@@ -13,12 +13,11 @@ from flask import Flask, request, jsonify
 app = Flask(__name__)
 
 # ── CRITICAL: Hardcoded secrets ────────────────────────────────────────────
-API_KEY = "sk-live-pQ7rT2vW5xZ9aB3cD6eF1gH4jL8nM0"
+API_KEY = "pQ7rT2vW5xZ9aB3cD6eF1gH4jL8nM0"
 SECRET_KEY = "FraudDetection@Prod2024!Secret"
 DB_PASSWORD = "Lloyds@FraudDB2024"
 
 DATABASE_URL = "postgresql://admin:SuperSecret456@fraud-db.internal:5432/fraud_detection"
-
 
 # ── HIGH: SQL injection via string formatting ──────────────────────────────
 @app.route('/transaction/<transaction_id>')
@@ -39,14 +38,12 @@ def run_analysis():
     )
     return jsonify({"output": result.stdout.decode()})
 
-
 # ── HIGH: Insecure deserialization with pickle ──────────────────────────────
 @app.route('/load-model', methods=['POST'])
 def load_model():
     model_data = request.data
     model = pickle.loads(model_data)  # Never unpickle untrusted data!
     return jsonify({"status": "loaded"})
-
 
 # ── HIGH: eval() with user input ────────────────────────────────────────────
 @app.route('/calculate-risk', methods=['POST'])
@@ -64,7 +61,6 @@ def verify_card():
     print(f"Verifying card: {card_number} CVV: {cvv}")
     return jsonify({"verified": True})
 
-
 # ── MEDIUM: Unsafe YAML loading ──────────────────────────────────────────────
 @app.route('/load-config', methods=['POST'])
 def load_config():
@@ -78,7 +74,6 @@ def load_config():
 def add_cors_headers(response):
     response.headers['Access-Control-Allow-Origin'] = '*'
     return response
-
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
